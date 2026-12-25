@@ -23,7 +23,7 @@ clinical or grading tool.
 You need Python 3.11 or newer and a [Groq API key](https://console.groq.com/keys).
 
 **macOS / Linux:** `./run.sh` (or `sh run.sh`)
-**Windows:** double-click `run.bat`
+**Windows:** double-click `run.bat`.
 
 The first run installs the dependencies and creates `backend/.env`. Put your key
 after `GROQ_API_KEY=` in that file, stop the server and run it again. Then open

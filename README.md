@@ -155,3 +155,6 @@ scores at 65 or more and two calm messages since any pressure.
 
 - `docs/ARCHITECTURE.md`: how it fits together, API and extension points
 - `docs/DEPLOYMENT.md`: putting it on a server
+
+
+# Contributor: ash-iiiiish

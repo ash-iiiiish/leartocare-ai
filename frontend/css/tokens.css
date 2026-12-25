@@ -1,0 +1,16 @@
+:root {
+  --cream: #f8f4ea;
+  --card: #fffdf8;
+  --line: #eadfca;
+  --ink: #2c241c;
+  --muted: #73695c;
+  --green: #4f7a5a;
+  --green-soft: #e8f0e6;
+  --orange: #d9730d;
+  --orange-soft: #fdebd3;
+  --red: #9c2f22;
+  --red-soft: #fbe7e3;
+  --radius: 20px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

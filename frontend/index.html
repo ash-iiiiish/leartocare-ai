@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnToCare AI</title>
+  <link rel="icon" href="assets/margaret.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <p class="practice-banner">Practice build: safety checks not yet reviewed by a trainer. Not for student use.</p>
+
+  <div class="app">
+  <nav class="rail" aria-label="Main">
+    <button id="new" class="btn round" type="button" aria-label="New conversation" title="New conversation">＋</button>
+    <button id="toggle-side" class="btn round" type="button" aria-label="Scenario and history" aria-expanded="false" title="Scenario and history">☰</button>
+    <button id="tips-button" class="btn round" type="button" aria-label="Tips" title="Tips">?</button>
+  </nav>
+
+  <main class="panel">
+    <section id="welcome" class="welcome">
+      <img class="avatar avatar-large" src="assets/margaret.svg" alt="Illustration of Margaret">
+      <h1>Margaret is waiting for you</h1>
+      <p>She is 82, has mild memory loss and doesn't want a shower today.
+         Your goal is a respectful conversation, not getting her into the shower.</p>
+      <p class="muted">Don't use real people's details.</p>
+      <p id="setup-note" class="note" hidden></p>
+      <p id="welcome-error" class="alert" role="alert" hidden></p>
+      <button id="start" class="btn primary" type="button">Start conversation</button>
+    </section>
+
+    <section id="sim" class="sim" hidden>
+      <header class="resident">
+        <img class="avatar" src="assets/margaret.svg" alt="">
+        <div class="resident-info">
+          <h2 id="resident-name">Margaret, 82</h2>
+          <p class="muted" id="resident-scenario">Shower reluctance</p>
+        </div>
+        <span id="mood" class="mood"></span>
+        <div class="resident-actions">
+          <button id="help" class="btn help" type="button">I need help</button>
+          <button id="pause" class="btn" type="button">Pause</button>
+          <button id="end" class="btn" type="button">End session</button>
+        </div>
+      </header>
+
+      <ol id="transcript" class="transcript" aria-live="polite" aria-label="Conversation"></ol>
+
+      <div id="speaking" class="speaking" hidden>
+        <span class="bars animate" aria-hidden="true" data-bars="24"></span>
+        <span>Margaret is speaking</span>
+        <button id="stop-audio" class="btn" type="button">Stop audio</button>
+      </div>
+
+      <div class="dock">
+        <p id="alert" class="alert" role="alert" hidden></p>
+
+        <div id="recording" class="recording" hidden>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Recording <span id="timer">0:00</span></span>
+          <button id="cancel-recording" class="btn" type="button">Cancel</button>
+        </div>
+
+        <form id="composer" class="composer" hidden>
+          <label for="draft" class="sr-only">Your message</label>
+          <textarea id="draft" rows="2" maxlength="600" placeholder="Type what you want to say"></textarea>
+          <button id="discard" class="btn" type="button">Discard</button>
+          <button id="send" class="btn primary" type="submit">Send</button>
+        </form>
+
+        <div class="controls">
+          <button id="keyboard" class="btn round" type="button" aria-label="Type a message">⌨</button>
+          <span id="wave-left" class="bars wave" aria-hidden="true" data-bars="12"></span>
+          <button id="mic" class="mic" type="button" aria-label="Start recording">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"/>
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>
+            </svg>
+          </button>
+          <span id="wave-right" class="bars wave" aria-hidden="true" data-bars="12"></span>
+          <button id="sound" class="btn round" type="button" aria-pressed="true" aria-label="Margaret's voice">🔊</button>
+        </div>
+        <p id="status" class="status muted" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="feedback" class="feedback" hidden aria-labelledby="feedback-title">
+      <h2 id="feedback-title" tabindex="-1">Your practice feedback</h2>
+      <p id="feedback-note" class="muted" aria-live="polite"></p>
+      <p id="feedback-error" class="alert" role="alert" hidden></p>
+      <div id="feedback-body"></div>
+      <div class="overlay-actions">
+        <button id="retry" class="btn primary" type="button" hidden>Try again</button>
+        <button id="back" class="btn" type="button" hidden>Back to conversation</button>
+        <button id="again" class="btn primary" type="button" hidden>New conversation</button>
+      </div>
+    </section>
+
+    <div id="overlay" class="overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-text">
+      <div class="overlay-body">
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-text"></p>
+        <div id="support" class="support" hidden>
+          <p id="support-emergency"></p>
+          <ul id="support-contacts"></ul>
+          <p id="support-trainer"></p>
+        </div>
+        <p id="overlay-error" class="alert" role="alert" hidden></p>
+        <div class="overlay-actions">
+          <button id="resume" class="btn primary" type="button">Resume</button>
+          <button id="get-support" class="btn" type="button">I need support</button>
+          <button id="close" class="btn" type="button">Close simulation</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="side" class="side" aria-label="Scenario and history">
+    <section class="card">
+      <h2>Scenario</h2>
+      <p>Margaret, 82, lives in a care home. She has mild memory loss and doesn't want a shower today.</p>
+      <p class="muted">Practise asking, listening and accepting her choice. A respected "no" is a good outcome.</p>
+    </section>
+    <section class="card">
+      <h2>Past sessions</h2>
+      <ul id="history" class="history"></ul>
+      <p id="history-empty" class="muted">None yet.</p>
+      <button id="clear-history" class="btn" type="button" hidden>Clear history</button>
+    </section>
+    <details id="tips" class="card">
+      <summary>Tips (try it first without them)</summary>
+      <ul>
+        <li>Say who you are and why you're there.</li>
+        <li>Ask before doing anything.</li>
+        <li>Ask what is worrying her, then listen.</li>
+        <li>Offer real choices: time, a wash at the sink, a warm room.</li>
+        <li>Protect privacy and let her do what she can.</li>
+        <li>If she says no, accept it and offer to come back.</li>
+      </ul>
+    </details>
+  </aside>
+  </div>
+
+  <dialog id="mic-consent" aria-labelledby="consent-title">
+    <h2 id="consent-title">Before you use the microphone</h2>
+    <p>Speech is turned into text by your browser, which may send the audio to its
+       maker's servers. LearnToCare AI does not store audio.</p>
+    <form method="dialog">
+      <button class="btn" value="no">Type instead</button>
+      <button class="btn primary" value="yes">Use microphone</button>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
